@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f1b3d">
+<title>RGSI INSIDER CLASS ROUTINE</title>
+<style>
+  :root {
+    --bg: #0f1b3d;
+    --bg2: #1b2f6b;
+    --ink: #ffffff;
+    --muted: #b9c6ee;
+    --accent: #ffc83d;
+    --accent-ink: #1a1400;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; }
+  body {
+    font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+    color: var(--ink);
+    background:
+      radial-gradient(circle at 20% 15%, var(--bg2), transparent 55%),
+      radial-gradient(circle at 85% 90%, #24408f, transparent 50%),
+      var(--bg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: max(24px, env(safe-area-inset-top)) 20px max(24px, env(safe-area-inset-bottom));
+    text-align: center;
+  }
+  main { width: 100%; max-width: 640px; }
+  .badge {
+    width: 92px; height: 92px;
+    margin: 0 auto 28px;
+    border-radius: 24px;
+    background: var(--accent);
+    color: var(--accent-ink);
+    display: grid; place-items: center;
+    font-weight: 900; font-size: 30px; letter-spacing: 1px;
+    box-shadow: 0 14px 40px rgba(0,0,0,.35);
+  }
+  h1 {
+    font-size: clamp(2.4rem, 11vw, 4.6rem);
+    line-height: 1.02;
+    font-weight: 900;
+    letter-spacing: -0.02em;
+  }
+  h1 span { display: block; }
+  h1 .routine { color: var(--accent); }
+  p.sub {
+    margin: 22px auto 40px;
+    max-width: 30ch;
+    font-size: 1.1rem;
+    line-height: 1.5;
+    color: var(--muted);
+  }
+  .install {
+    display: inline-flex; align-items: center; justify-content: center; gap: 12px;
+    min-height: 60px;
+    padding: 0 38px;
+    border: 0; border-radius: 999px;
+    background: var(--accent);
+    color: var(--accent-ink);
+    font-size: 1.2rem; font-weight: 800;
+    text-decoration: none;
+    cursor: pointer;
+    box-shadow: 0 10px 30px rgba(255,200,61,.35);
+    transition: transform .15s ease, box-shadow .15s ease;
+  }
+  .install:hover { transform: translateY(-2px); box-shadow: 0 14px 36px rgba(255,200,61,.5); }
+  .install:active { transform: scale(.97); }
+  .install:focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
+  .install svg { width: 24px; height: 24px; fill: currentColor; }
+  .note {
+    margin-top: 18px;
+    font-size: .9rem;
+    color: var(--muted);
+    min-height: 1.4em;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .install { transition: none; }
+  }
+</style>
+</head>
+<body>
+  <main>
+    <div class="badge" aria-hidden="true">RGSI</div>
+    <h1>
+      <span>RGSI</span>
+      <span>INSIDER</span>
+      <span>CLASS</span>
+      <span class="routine">ROUTINE</span>
+    </h1>
+    <p class="sub">Apnar class routine ekhon apnar phone-e.</p>
+
+    <!-- APK file ta repo te "app.apk" nam diye upload korben. Onno nam hole nicher href bodlan. -->
+    <a id="installBtn" class="install" href="app.apk" download="RGSI-Insider-Class-Routine.apk">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20h14v-2H5v2zM12 2v12.2l4.6-4.6L18 11l-6 6-6-6 1.4-1.4L11 14.2V2h1z"/></svg>
+      Install
+    </a>
+    <p class="note" id="note">Android phone-er jonno (APK)</p>
+  </main>
+
+<script>
+  document.getElementById('installBtn').addEventListener('click', function () {
+    document.getElementById('note').textContent =
+      'Download shuru hoyeche. Download hole file-ta khule Install chapun.';
+  });
+</script>
+</body>
+</html>
